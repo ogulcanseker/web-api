@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: kariyer-scraper
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+
+    # Ücretsiz plan için region
+    region: frankfurt
+
+    # Kalıcı disk — veritabanı burada saklanır
+    disk:
+      name: ilanlar-db
+      mountPath: /data
+      sizeGB: 1        # 1 GB ücretsiz planda yeterli
+
+    # Ortam değişkenleri
+    envVars:
+      - key: DATA_DIR
+        value: /data
